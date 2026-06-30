@@ -84,16 +84,44 @@ import { Briefcase, Calendar, MapPin } from "lucide-react";
 
 const experiences = [
   {
+    title: "Software Engineer",
+    company: "Thyrocare (PharmEasy)",
+    location: "Bengaluru, Karnataka, India",
+    duration: "Apr 2026 – Present",
+    points: [
+      "Developed a QR report authenticity middleware with token encryption/decryption, IP and token-based rate limiting, temporary request blocking, and secure backend integrations.",
+      "Built a 3-year report download in OMS using Kafka ingestion, 90-day routing, and S3 presigned URLs for archived reports.",
+      "Resolved production issues involving CTL profile release, CleverTap retry, Redis cache, and 15+ B2C/phlebo workflows by improving API reliability and performance.",
+    ],
+    skills: [
+      "Java",
+      "Kotlin",
+      "Spring Boot",
+      "Kafka",
+      "Redis",
+      "Microservices",
+      "REST APIs",
+      "AWS S3",
+    ],
+  },
+  {
     title: "Software Developer Intern",
     company: "PharmEasy",
     location: "Bengaluru, Karnataka, India",
-    duration: "Nov 2025 – Present",
+    duration: "Nov 2025 – Apr 2026",
     points: [
-      "Built and maintained backend services using Java, Spring Boot, and REST APIs, contributing to real-time production features across SCM and Finance domains.",
-      "Worked on domain-driven design, API scalability, and optimized business logic for high-traffic backend workflows.",
-      "Gained hands-on experience with deployment pipelines, debugging tools, and writing clean, efficient, and maintainable backend code.",
+      "Developed Java/Kotlin/Spring Boot services for supply chain systems, including audit logging, S3 RBAC, and secure file validation using Apache Tika and magic-byte detection.",
+      "Built ASN PharmaSync PDF-to-CSV integration using polling, webhooks, and REST APIs for seamless communication with external systems.",
+      "Resolved production issues across procurement, logistics, and vault services by optimizing APIs, database queries, and backend workflows.",
     ],
-    skills: ["Java", "Spring Boot", "Microservices", "REST APIs", "Kotlin"],
+    skills: [
+      "Java",
+      "Kotlin",
+      "Spring Boot",
+      "REST APIs",
+      "MySQL",
+      "Apache Tika",
+    ],
   },
   {
     title: "SAP ABAP Internship",
