@@ -13,26 +13,43 @@ const About = () => {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <p className="text-lg text-slate-300 leading-relaxed">
-              I'm a passionate software developer and recent B.Tech graduate in
-              Electronics and Communication from IIIT Surat. With a strong
-              foundation in data structures, algorithms, and full-stack
-              development, I enjoy building scalable web applications that solve
-              real-world problems.
+              I'm Harsh Bindal, currently working as a Software Engineer at
+              Thyrocare Technologies Ltd. I'm passionate about solving complex
+              engineering problems and building scalable backend systems that
+              create real-world impact through reliable and high-performance
+              applications.
             </p>
+
             <p className="text-lg text-slate-300 leading-relaxed">
-              My journey in competitive programming has strengthened my
-              problem-solving skills, with over 1000+ problems solved across
-              platforms like LeetCode and CodeChef. I specialize in the MERN
-              stack and have hands-on experience in building real-time
-              collaborative applications, secure authentication systems, and
-              RESTful APIs.
+              My expertise lies in Java, Spring Boot, Kotlin, MySQL, REST APIs,
+              Microservices, Kafka, Redis, AWS S3, and System Design. I enjoy
+              designing efficient, scalable, and secure backend architectures
+              while continuously learning modern technologies and software
+              engineering best practices.
             </p>
+
             <p className="text-lg text-slate-300 leading-relaxed">
-              Recently, I completed an internship as a Software Developer at
-              Sahajanand Technology, where I developed real-time monitoring
-              dashboards for over 2000+ projects and implemented role-based
-              access control systems, enhancing efficiency and security across
-              multiple modules.
+              At Thyrocare (PharmEasy), I've developed high-impact backend
+              solutions including a QR report authenticity middleware, 3-year
+              report and receipt archival system, phlebo capacity management
+              migration, and resolved critical production issues across multiple
+              business-critical workflows to improve platform reliability and
+              scalability.
+            </p>
+
+            <p className="text-lg text-slate-300 leading-relaxed">
+              My passion for problem-solving extends beyond work, with 2000+
+              coding problems solved across platforms. I've achieved Knight on
+              LeetCode, 3⭐ on CodeChef, and actively practice Data Structures,
+              Algorithms, and System Design to continuously sharpen my technical
+              skills.
+            </p>
+
+            <p className="text-lg text-slate-300 leading-relaxed">
+              I'm always excited to connect with fellow engineers, discuss
+              emerging technologies, collaborate on innovative projects, and
+              explore software engineering opportunities where I can build
+              impactful products and continue growing as a developer.
             </p>
           </div>
 
