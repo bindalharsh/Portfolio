@@ -89,9 +89,10 @@ const experiences = [
     location: "Bengaluru, Karnataka, India",
     duration: "Apr 2026 – Present",
     points: [
-      "Developed a QR report authenticity middleware with token encryption/decryption, IP and token-based rate limiting, temporary request blocking, and secure backend integrations.",
-      "Built a 3-year report download in OMS using Kafka ingestion, 90-day routing, and S3 presigned URLs for archived reports.",
-      "Resolved production issues involving CTL profile release, CleverTap retry, Redis cache, and 15+ B2C/phlebo workflows by improving API reliability and performance.",
+      "Designed a QR report authenticity middleware with token encryption/decryption, IP and token-based rate limiting, temporary request blocking, and secure backend integrations for high-volume report validation.",
+      "Implemented 3-year report & receipt download across ThyroNXT, Admin Panel, and Order Tracking using Kafka backfill, 90-day OMS routing, and AWS S3 pre-signed downloads, with listing-only access for older orders.",
+      "Migrated phlebo capacity management from OMS to UAP, enabling D–D+7 slot management, leave workflows, weekly-off configuration, role-based access, audit logging, and seamless migration from legacy workflows.",
+      "Troubleshot and resolved production issues across CTL, CleverTap, Redis, and 15+ B2C and Phlebo workflows, improving system stability and API reliability.",
     ],
     skills: [
       "Java",
