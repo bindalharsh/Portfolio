@@ -14,22 +14,25 @@ const About = () => {
           <div className="space-y-6">
             <p className="text-lg text-slate-300 leading-relaxed">
               I'm Harsh Bindal, currently working as a Software Engineer at
-              Thyrocare Technologies Ltd. As a passionate software engineer, I
-              enjoy solving complex problems and building scalable applications
-              that create real-world impact.
+              PharmEasy. As a passionate software engineer, I enjoy solving
+              complex problems and building scalable applications that create
+              real-world impact.
             </p>
 
             <p className="text-lg text-slate-300 leading-relaxed">
-              My expertise lies in Java, Spring Boot, Kotlin, MySQL, REST APIs,
-              backend development, and System Design. I enjoy designing
+              My expertise lies in Java, Spring Boot, Kotlin, Kafka, Redis, SQL,
+              REST APIs, and System Design. I enjoy designing
               efficient, scalable, and reliable systems while continuously
               learning modern technologies and engineering practices.
             </p>
 
             <p className="text-lg text-slate-300 leading-relaxed">
-              I have hands-on industry experience through my internship at
-              PharmEasy, where I worked on backend development and gained
-              exposure to production-level software engineering workflows.
+              At PharmEasy, I build and secure backend services for diagnostic
+              orders, reports, and phlebo operations. I received the{" "}
+              <strong className="text-yellow-400">
+                Extra Mile Maestro Award
+              </strong>{" "}
+              for ownership and contributions beyond my core responsibilities.
             </p>
 
             <p className="text-lg text-slate-300 leading-relaxed">

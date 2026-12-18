@@ -63,6 +63,28 @@ const Achievements = () => {
           </span>
         </h2>
 
+        <div className="mb-16 relative overflow-hidden rounded-2xl border border-yellow-500/30 bg-gradient-to-r from-yellow-500/15 via-orange-500/10 to-slate-900 p-8">
+          <Award
+            className="absolute -right-6 -bottom-10 text-yellow-500/10"
+            size={200}
+            aria-hidden="true"
+          />
+          <div className="relative flex flex-col sm:flex-row sm:items-center gap-6">
+            <div className="w-fit shrink-0 p-4 rounded-full bg-gradient-to-br from-yellow-400 to-orange-600 shadow-lg shadow-yellow-500/30">
+              <Award className="text-white" size={40} />
+            </div>
+            <div>
+              <h3 className="text-3xl font-bold mb-1 bg-gradient-to-r from-yellow-300 to-orange-400 bg-clip-text text-transparent">
+                Extra Mile Maestro Award
+              </h3>
+              <p className="text-lg font-semibold text-slate-200 mb-2">PharmEasy</p>
+              <p className="text-slate-300">
+                Awarded for ownership and contributions beyond core responsibilities.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="mb-16">
           <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
             <Trophy className="text-yellow-500" size={28} />
