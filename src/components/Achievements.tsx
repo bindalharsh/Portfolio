@@ -1,4 +1,5 @@
 import { Trophy, Award, Target, Star, ExternalLink } from 'lucide-react';
+import Section from './Section';
 
 const Achievements = () => {
   const codingProfiles = [
@@ -7,32 +8,28 @@ const Achievements = () => {
       status: 'Knight (Max Rating: 1943)',
       problems: '1000+ problems solved',
       achievement: 'Ranked 610th out of 20,000+ participants in Biweekly Contest 126',
-      link: 'https://leetcode.com/u/hkbindal/',
-      color: 'from-yellow-500 to-orange-600'
+      link: 'https://leetcode.com/u/hkbindal/'
     },
     {
       platform: 'CodeChef',
       status: '3★ Coder (Max Rating: 1707)',
       problems: '500+ problems attempted',
       achievement: 'Consistent performer in monthly contests',
-      link: 'https://www.codechef.com/users/oye_harsh',
-      color: 'from-orange-500 to-red-600'
+      link: 'https://www.codechef.com/users/oye_harsh'
     },
     {
       platform: 'Codeforces',
       status: 'Rated 1282',
       problems: '400+ problems completed',
       achievement: 'Focused on core algorithms and problem-solving',
-      link: 'https://codeforces.com/profile/Hkbindal',
-      color: 'from-blue-500 to-cyan-600'
+      link: 'https://codeforces.com/profile/Hkbindal'
     },
     {
       platform: 'GeeksForGeeks',
       status: 'Active Contributor',
       problems: '450+ DSA problems',
       achievement: 'Enhanced mastery in core CS fundamentals',
-      link: 'https://www.geeksforgeeks.org/user/bindalharsh025/',
-      color: 'from-green-500 to-emerald-600'
+      link: 'https://www.geeksforgeeks.org/user/bindalharsh025/'
     }
   ];
 
@@ -55,107 +52,79 @@ const Achievements = () => {
   ];
 
   return (
-    <section id="achievements" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-12 text-center">
-          <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-            Achievements & Certifications
-          </span>
-        </h2>
-
-        <div className="mb-16 relative overflow-hidden rounded-2xl border border-yellow-500/30 bg-gradient-to-r from-yellow-500/15 via-orange-500/10 to-slate-900 p-8">
-          <Award
-            className="absolute -right-6 -bottom-10 text-yellow-500/10"
-            size={200}
-            aria-hidden="true"
-          />
-          <div className="relative flex flex-col sm:flex-row sm:items-center gap-6">
-            <div className="w-fit shrink-0 p-4 rounded-full bg-gradient-to-br from-yellow-400 to-orange-600 shadow-lg shadow-yellow-500/30">
-              <Award className="text-white" size={40} />
-            </div>
-            <div>
-              <h3 className="text-3xl font-bold mb-1 bg-gradient-to-r from-yellow-300 to-orange-400 bg-clip-text text-transparent">
-                Extra Mile Maestro Award
-              </h3>
-              <p className="text-lg font-semibold text-slate-200 mb-2">PharmEasy</p>
-              <p className="text-slate-300">
-                Awarded for ownership and contributions beyond core responsibilities.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mb-16">
-          <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
-            <Trophy className="text-yellow-500" size={28} />
-            <span className="text-slate-200">Competition Highlights</span>
+    <Section id="achievements" title="Achievements & Certifications" tinted>
+      <div className="relative overflow-hidden rounded-2xl bg-gold text-ink p-8 sm:p-10 mb-16">
+        <Award
+          className="hidden sm:block absolute right-6 -bottom-12 text-ink/10"
+          size={240}
+          aria-hidden="true"
+        />
+        <div className="relative">
+          <h3 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-3">
+            Extra Mile Maestro Award
           </h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            {competitions.map((comp, index) => {
-              const Icon = comp.icon;
-              return (
-                <div
-                  key={index}
-                  className="bg-slate-800/50 rounded-xl p-6 border border-slate-700 hover:border-yellow-500/50 transition-all"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="p-2 bg-yellow-500/10 rounded-lg">
-                      <Icon className="text-yellow-500" size={24} />
-                    </div>
-                  </div>
-                  <h4 className="text-lg font-bold text-slate-200 mb-2">{comp.title}</h4>
-                  <p className="text-slate-400 text-sm">{comp.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div>
-          <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
-            <Star className="text-cyan-500" size={28} />
-            <span className="text-slate-200">Coding Profiles</span>
-          </h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            {codingProfiles.map((profile, index) => (
-              <div
-                key={index}
-                className="bg-slate-800/50 rounded-xl p-6 border border-slate-700 hover:border-cyan-500/50 transition-all group"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <h4 className="text-2xl font-bold text-slate-200 mb-1">{profile.platform}</h4>
-                    <p className={`text-lg font-semibold bg-gradient-to-r ${profile.color} bg-clip-text text-transparent`}>
-                      {profile.status}
-                    </p>
-                  </div>
-                  <a
-                    href={profile.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 bg-slate-700 hover:bg-slate-600 rounded-lg transition-all"
-                  >
-                    <ExternalLink size={20} className="text-cyan-400" />
-                  </a>
-                </div>
-                <div className="space-y-2">
-                  <p className="text-slate-300 font-medium">{profile.problems}</p>
-                  <p className="text-slate-400 text-sm">{profile.achievement}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-12 bg-gradient-to-r from-cyan-500/10 to-blue-600/10 rounded-xl p-8 border border-cyan-500/20 text-center">
-          <h3 className="text-2xl font-bold mb-4 text-cyan-400">Total Problems Solved</h3>
-          <p className="text-5xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-2">
-            2350+
+          <p className="text-xl font-bold mb-1">PharmEasy</p>
+          <p className="text-lg font-medium max-w-lg">
+            Awarded for ownership and contributions beyond core responsibilities.
           </p>
-          <p className="text-slate-400">Across all competitive programming platforms</p>
         </div>
       </div>
-    </section>
+
+      <div className="mb-16">
+        <h3 className="flex items-center gap-3 text-2xl font-semibold mb-8">
+          <Trophy className="text-gold" size={28} />
+          Competition Highlights
+        </h3>
+        <div className="grid md:grid-cols-3 gap-10">
+          {competitions.map(({ title, description, icon: Icon }) => (
+            <div key={title} className="border-t-2 border-gold pt-5">
+              <Icon className="text-gold mb-3" size={24} />
+              <h4 className="text-xl font-bold mb-1">{title}</h4>
+              <p className="text-muted">{description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <h3 className="flex items-center gap-3 text-2xl font-semibold mb-8">
+        <Star className="text-gold" size={28} />
+        Coding Profiles
+      </h3>
+      <div className="grid lg:grid-cols-[19rem_1fr] gap-10 lg:gap-16 items-start">
+        <div className="rounded-2xl bg-ink p-8">
+          <h4 className="font-semibold mb-2">Total Problems Solved</h4>
+          <p className="font-display text-7xl font-extrabold text-gold mb-3">2350+</p>
+          <p className="text-muted">Across all competitive programming platforms</p>
+        </div>
+        <div>
+          {codingProfiles.map((profile) => (
+            <a
+              key={profile.platform}
+              href={profile.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group grid sm:grid-cols-[14rem_1fr_auto] gap-x-6 gap-y-2 items-center border-t border-line first:border-t-0 py-5 first:pt-0"
+            >
+              <div>
+                <h4 className="text-xl font-bold group-hover:text-gold transition-colors">
+                  {profile.platform}
+                </h4>
+                <p className="font-medium text-leaf">{profile.status}</p>
+              </div>
+              <div>
+                <p className="font-medium">{profile.problems}</p>
+                <p className="text-sm text-muted">{profile.achievement}</p>
+              </div>
+              <ExternalLink
+                size={20}
+                className="hidden sm:block text-muted group-hover:text-gold transition-colors"
+                aria-hidden="true"
+              />
+            </a>
+          ))}
+        </div>
+      </div>
+    </Section>
   );
 };
 

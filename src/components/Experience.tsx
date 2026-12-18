@@ -1,6 +1,5 @@
 import {
   Award,
-  Briefcase,
   Calendar,
   FileDown,
   FileSpreadsheet,
@@ -12,6 +11,7 @@ import {
   Siren,
   TowerControl,
 } from "lucide-react";
+import Section from "./Section";
 
 const currentRole = {
   title: "Software Engineer",
@@ -77,6 +77,9 @@ const currentRole = {
     "Kafka",
     "Redis",
     "SQL",
+    "PostgreSQL",
+    "MSSQL",
+    "MongoDB",
     "AWS S3 / STS",
     "Keycloak",
     "Datadog",
@@ -134,7 +137,7 @@ const RoleMeta = ({
   location: string;
   duration: string;
 }) => (
-  <div className="flex flex-wrap gap-x-4 gap-y-2 text-slate-400 text-sm">
+  <div className="flex flex-wrap gap-x-4 gap-y-2 text-muted text-sm">
     <div className="flex items-center gap-2">
       <MapPin size={16} />
       <span>{location}</span>
@@ -151,7 +154,7 @@ const SkillTags = ({ skills }: { skills: string[] }) => (
     {skills.map((skill) => (
       <span
         key={skill}
-        className="px-3 py-1 bg-slate-700/50 text-cyan-400 rounded-full text-sm border border-slate-600"
+        className="px-3 py-1 bg-raised text-leaf rounded-md text-sm"
       >
         {skill}
       </span>
@@ -161,125 +164,89 @@ const SkillTags = ({ skills }: { skills: string[] }) => (
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-12 text-center">
-          <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-            Work Experience
-          </span>
-        </h2>
-
-        <div className="relative pl-6 sm:pl-10 space-y-12">
-          <div className="absolute left-0 top-10 bottom-0 w-0.5 bg-gradient-to-b from-cyan-400 via-blue-600 to-transparent"></div>
-
-          {/* Current role */}
-          <div className="relative">
-            <span className="absolute -left-6 sm:-left-10 top-10 -translate-x-1/2 flex h-5 w-5 items-center justify-center">
-              <span className="absolute h-full w-full rounded-full bg-cyan-400/60 animate-ping motion-reduce:animate-none"></span>
-              <span className="relative h-4 w-4 rounded-full bg-cyan-400 border-4 border-slate-950"></span>
-            </span>
-
-            <div className="rounded-2xl p-px bg-gradient-to-br from-cyan-400/70 via-slate-700 to-blue-600/70 shadow-2xl shadow-cyan-500/10">
-              <div className="rounded-2xl bg-slate-900 p-6 sm:p-8 space-y-8">
-                <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
-                  <div className="space-y-2">
-                    <h3 className="text-3xl font-bold text-slate-100">
-                      {currentRole.company}
-                    </h3>
-                    <p className="text-xl font-semibold text-cyan-400">
-                      {currentRole.title}
-                    </p>
-                    <RoleMeta
-                      location={currentRole.location}
-                      duration={currentRole.duration}
-                    />
-                  </div>
-
-                  <div className="flex items-center gap-4 rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-4 lg:max-w-sm">
-                    <Award className="shrink-0 text-yellow-400" size={36} />
-                    <div>
-                      <p className="font-bold text-yellow-300">
-                        {currentRole.award.name}
-                      </p>
-                      <p className="text-sm text-slate-300">
-                        {currentRole.award.reason}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <dl className="grid grid-cols-2 lg:grid-cols-4 gap-6 border-y border-slate-800 py-6">
-                  {currentRole.stats.map((stat) => (
-                    <div key={stat.label} className="flex flex-col-reverse justify-end">
-                      <dt className="text-sm text-slate-400">{stat.label}</dt>
-                      <dd className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                        {stat.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <ul className="grid md:grid-cols-2 gap-x-10 gap-y-8">
-                  {currentRole.highlights.map(({ icon: Icon, title, text }) => (
-                    <li key={title} className="flex gap-4 group">
-                      <div className="h-fit shrink-0 p-2 bg-cyan-500/10 rounded-lg group-hover:bg-cyan-500/20 transition-colors">
-                        <Icon className="text-cyan-400" size={22} />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-slate-100 mb-1">
-                          {title}
-                        </h4>
-                        <p className="text-slate-400 leading-relaxed">{text}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-
-                <SkillTags skills={currentRole.skills} />
-              </div>
-            </div>
+    <Section id="experience" title="Work Experience">
+      {/* Current role */}
+      <div className="grid lg:grid-cols-[19rem_1fr] gap-10 lg:gap-16">
+        <div className="lg:sticky lg:top-28 self-start space-y-6">
+          <div className="space-y-2">
+            <h3 className="text-4xl font-extrabold">{currentRole.company}</h3>
+            <p className="text-xl font-semibold text-gold">
+              {currentRole.title}
+            </p>
+            <RoleMeta
+              location={currentRole.location}
+              duration={currentRole.duration}
+            />
           </div>
 
-          {/* Earlier roles */}
-          {earlierRoles.map((role) => (
-            <div key={role.company} className="relative">
-              <span className="absolute -left-6 sm:-left-10 top-10 -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-slate-950"></span>
+          <div className="rounded-xl bg-gold text-ink p-5">
+            <Award size={32} className="mb-3" />
+            <p className="font-display text-xl font-extrabold leading-tight mb-1">
+              {currentRole.award.name}
+            </p>
+            <p className="text-sm font-medium">{currentRole.award.reason}</p>
+          </div>
 
-              <div className="bg-slate-800/50 rounded-xl p-6 sm:p-8 border border-slate-700 hover:border-cyan-500/50 transition-all">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 bg-cyan-500/10 rounded-lg">
-                    <Briefcase className="text-cyan-400" size={24} />
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-200">
-                    {role.title}
-                  </h3>
-                </div>
+          <SkillTags skills={currentRole.skills} />
+        </div>
 
-                <div className="mb-6 space-y-2">
-                  <p className="text-xl font-semibold text-cyan-400">
-                    {role.company}
-                  </p>
-                  <RoleMeta location={role.location} duration={role.duration} />
-                </div>
-
-                <ul className="space-y-3 mb-6">
-                  {role.points.map((point) => (
-                    <li key={point} className="flex gap-3">
-                      <span className="text-cyan-400">•</span>
-                      <span className="text-slate-300 leading-relaxed">
-                        {point}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <SkillTags skills={role.skills} />
+        <div>
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-8 pb-10">
+            {currentRole.stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="flex flex-col-reverse justify-end"
+              >
+                <dt className="text-muted">{stat.label}</dt>
+                <dd className="font-display text-4xl sm:text-5xl font-extrabold text-gold mb-1">
+                  {stat.value}
+                </dd>
               </div>
-            </div>
-          ))}
+            ))}
+          </dl>
+
+          <ul>
+            {currentRole.highlights.map(({ icon: Icon, title, text }) => (
+              <li
+                key={title}
+                className="grid sm:grid-cols-[13rem_1fr] gap-x-8 gap-y-2 border-t border-line py-6"
+              >
+                <h4 className="flex items-start gap-3 text-lg font-semibold leading-snug">
+                  <Icon className="text-leaf shrink-0 mt-0.5" size={22} />
+                  {title}
+                </h4>
+                <p className="text-muted leading-relaxed">{text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
+
+      {/* Earlier roles */}
+      {earlierRoles.map((role) => (
+        <div
+          key={role.company}
+          className="grid lg:grid-cols-[19rem_1fr] gap-6 lg:gap-16 border-t border-line pt-12 mt-12"
+        >
+          <div className="space-y-2">
+            <h3 className="text-2xl font-semibold">{role.company}</h3>
+            <p className="text-lg font-semibold text-leaf">{role.title}</p>
+            <RoleMeta location={role.location} duration={role.duration} />
+          </div>
+
+          <div>
+            <ul className="space-y-3 mb-6 list-disc pl-5 marker:text-leaf">
+              {role.points.map((point) => (
+                <li key={point} className="text-muted leading-relaxed">
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <SkillTags skills={role.skills} />
+          </div>
+        </div>
+      ))}
+    </Section>
   );
 };
 

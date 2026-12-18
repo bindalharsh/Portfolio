@@ -1,4 +1,5 @@
 import { ExternalLink, Github } from "lucide-react";
+import Section from "./Section";
 
 const Projects = () => {
   const projects = [
@@ -141,88 +142,69 @@ const Projects = () => {
   ];
 
   return (
-    <section
-      id="projects"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50"
-    >
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-12 text-center">
-          <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-            Featured Projects
-          </span>
-        </h2>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className="bg-slate-800/50 rounded-xl border border-slate-700 hover:border-cyan-500/50 transition-all overflow-hidden group"
-            >
-              <div className="p-6 space-y-4">
-                <div className="flex items-start justify-between">
-                  <h3 className="text-2xl font-bold text-slate-200 group-hover:text-cyan-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  <span className="text-xs text-slate-500">{project.date}</span>
-                </div>
-
-                <p className="text-slate-300 leading-relaxed">
-                  {project.description}
-                </p>
-
-                <div>
-                  <h4 className="text-sm font-semibold text-slate-400 mb-2">
-                    Key Highlights:
-                  </h4>
-                  <ul className="space-y-1">
-                    {project.highlights.map((highlight, i) => (
-                      <li key={i} className="text-sm text-slate-400 flex gap-2">
-                        <span className="text-cyan-400">→</span>
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((tech, i) => (
-                    <span
-                      key={i}
-                      className="px-2 py-1 bg-slate-700/50 text-cyan-400 rounded text-xs border border-slate-600"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex gap-4 pt-4">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg transition-all text-sm"
-                  >
-                    <Github size={16} />
-                    <span>Code</span>
-                  </a>
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 rounded-lg transition-all text-sm"
-                    >
-                      <ExternalLink size={16} />
-                      <span>Live</span>
-                    </a>
-                  )}
-                </div>
-              </div>
+    <Section id="projects" title="Featured Projects" tinted>
+      <div className="grid md:grid-cols-2 gap-6">
+        {projects.map((project, index) => (
+          <article
+            key={project.title}
+            className={`flex flex-col gap-5 rounded-2xl border p-6 sm:p-8 ${
+              index < 2 ? "bg-raised border-gold/40" : "bg-ink border-line"
+            }`}
+          >
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className="text-2xl sm:text-3xl font-extrabold">
+                {project.title}
+              </h3>
+              <span className="text-sm text-muted whitespace-nowrap">
+                {project.date}
+              </span>
             </div>
-          ))}
-        </div>
+
+            <p className="text-muted leading-relaxed">{project.description}</p>
+
+            <div>
+              <h4 className="font-semibold mb-2">Key Highlights:</h4>
+              <ul className="space-y-1.5 list-disc pl-5 marker:text-leaf text-muted">
+                {project.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-leaf">
+              {project.tech.map((tech) => (
+                <span key={tech}>{tech}</span>
+              ))}
+            </div>
+
+            <div className="flex gap-3 mt-auto pt-2">
+              {project.live && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} live site`}
+                  className="flex items-center gap-2 px-5 py-2.5 bg-gold hover:bg-gold-light text-ink font-semibold rounded-lg transition-colors"
+                >
+                  <ExternalLink size={18} />
+                  <span>Live</span>
+                </a>
+              )}
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} source code`}
+                className="flex items-center gap-2 px-5 py-2.5 border border-line hover:border-gold hover:text-gold rounded-lg transition-colors"
+              >
+                <Github size={18} />
+                <span>Code</span>
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 };
 
