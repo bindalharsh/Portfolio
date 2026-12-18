@@ -37,7 +37,7 @@ const Contact = () => {
     {
       icon: MapPin,
       label: 'Location',
-      value: 'Agra, Uttar Pradesh, India'
+      value: 'Bengaluru, Karnataka, India'
     }
   ];
 

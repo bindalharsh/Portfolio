@@ -64,7 +64,7 @@ const About = () => {
               Current: HSR Layout, Bangalore, Karnataka, 560102
             </p>
             <p className="text-muted mt-2">
-              Native: 22, Nahar Kothi Jagner, Agra, Uttar Pradesh, 283115
+              Native: Agra, Uttar Pradesh
             </p>
           </div>
         </div>
